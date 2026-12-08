@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Services\AuditLogService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -13,7 +15,24 @@ class RoleController extends Controller
 {
     public function index(): JsonResponse
     {
-        $roles = Role::with('permissions')->withCount('users')->orderBy('id')->get();
+        $userCounts = DB::table('model_has_roles')
+            ->join('users', function ($join) {
+                $join->on('model_has_roles.model_id', '=', 'users.id')
+                     ->where('model_has_roles.model_type', '=', User::class)
+                     ->whereNull('users.deleted_at');
+            })
+            ->select('model_has_roles.role_id', DB::raw('COUNT(*) as aggregate'))
+            ->groupBy('model_has_roles.role_id')
+            ->pluck('aggregate', 'role_id');
+
+        $roles = Role::with('permissions')
+            ->orderBy('id')
+            ->get()
+            ->map(function (Role $role) use ($userCounts) {
+                $role->setAttribute('users_count', (int) ($userCounts[$role->id] ?? 0));
+
+                return $role;
+            });
 
         return response()->json([
             'success' => true,
@@ -63,4 +82,3 @@ class RoleController extends Controller
         ]);
     }
 }
-

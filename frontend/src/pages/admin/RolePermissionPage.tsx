@@ -91,6 +91,20 @@ export const RolePermissionPage: React.FC = () => {
         <div className="bg-white rounded-xl border border-slate-200 p-6">
           <TableSkeleton rows={6} cols={3} />
         </div>
+      ) : rolesQuery.isError || permsQuery.isError ? (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between text-xs text-red-700">
+          <span>Gagal memuat data Role & Permission dari server.</span>
+          <button
+            type="button"
+            onClick={() => {
+              rolesQuery.refetch();
+              permsQuery.refetch();
+            }}
+            className="font-semibold underline"
+          >
+            Muat Ulang
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Panel: Roles */}

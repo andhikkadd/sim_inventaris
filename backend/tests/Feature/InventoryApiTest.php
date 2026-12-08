@@ -150,5 +150,29 @@ class InventoryApiTest extends TestCase
             'user_id' => $manager->id,
         ]);
     }
+
+    public function test_roles_and_permissions_endpoints_work_under_sanctum_bearer_token(): void
+    {
+        $login = $this->postJson('/api/v1/auth/login', [
+            'email' => 'admin@inventory.local',
+            'password' => 'password123',
+        ])->assertOk();
+
+        $token = $login->json('data.token');
+
+        $rolesRes = $this->withHeader('Authorization', "Bearer {$token}")
+            ->getJson('/api/v1/roles');
+
+        $rolesRes->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonCount(4, 'data')
+            ->assertJsonPath('data.0.name', 'administrator')
+            ->assertJsonPath('data.0.users_count', 1);
+
+        $permsRes = $this->withHeader('Authorization', "Bearer {$token}")
+            ->getJson('/api/v1/permissions');
+
+        $permsRes->assertOk()->assertJsonPath('success', true);
+    }
 }
 
