@@ -101,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, mobileOpen, onClose
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-3 space-y-5 overflow-y-auto">
+      <nav className="flex-1 p-3 space-y-5 overflow-y-auto sidebar-scroll">
         {groups.map((group) => {
           const visibleItems = group.items.filter((item) => hasPermission(item.permission));
           if (visibleItems.length === 0) return null;
@@ -142,7 +142,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, mobileOpen, onClose
 
       {/* Footer */}
       {!collapsed && (
-        <div className="p-4 border-t border-slate-800 bg-slate-950/50">
+        <div className="p-4 border-t border-slate-800 bg-slate-950/50 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center text-xs font-bold uppercase shrink-0">
               {user?.name?.slice(0, 2) || 'US'}
