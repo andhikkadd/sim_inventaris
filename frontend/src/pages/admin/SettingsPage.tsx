@@ -3,8 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Save, Server } from 'lucide-react';
-import { apiClient, lastServedByServer } from '../../api/client';
+import { Save } from 'lucide-react';
+import { apiClient } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { extractErrorMessage } from '../../utils/errorHandler';
 import { ApiResponse, SystemSettings } from '../../types';
@@ -63,7 +63,7 @@ export const SettingsPage: React.FC = () => {
     try {
       await apiClient.put('/settings', values);
       queryClient.invalidateQueries({ queryKey: ['settings'] });
-      toast.success('Pengaturan sistem berhasil disimpan.');
+      toast.success('Pengaturan berhasil disimpan.');
     } catch (err) {
       toast.error(extractErrorMessage(err, 'Gagal menyimpan pengaturan.'));
     }
@@ -72,8 +72,8 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-3xl space-y-6">
       <PageHeader
-        title="Pengaturan Sistem"
-        description="Konfigurasi umum aplikasi web yang tersinkronisasi melalui database."
+        title="Pengaturan"
+        description="Kelola profil organisasi, alamat gudang, dan preferensi operasional."
       />
 
       <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
@@ -81,40 +81,40 @@ export const SettingsPage: React.FC = () => {
           <TableSkeleton rows={4} cols={2} />
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <FormField label="Nama Organisasi / Gudang" required error={errors.organization_name?.message}>
+            <FormField label="Nama Organisasi / Perusahaan" required error={errors.organization_name?.message}>
               <input
                 type="text"
                 {...register('organization_name')}
-                className="w-full h-9 px-3 text-xs border border-slate-300 rounded-lg"
+                className="w-full h-9 px-3 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
               />
             </FormField>
 
-            <FormField label="Alamat Gudang Utama" error={errors.warehouse_address?.message}>
+            <FormField label="Alamat Gudang" error={errors.warehouse_address?.message}>
               <textarea
                 rows={2}
                 {...register('warehouse_address')}
-                className="w-full p-3 text-xs border border-slate-300 rounded-lg"
+                className="w-full p-3 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
               />
             </FormField>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <FormField label="Default Minimum Stock" required error={errors.default_minimum_stock?.message}>
+              <FormField label="Batas Minimum Stok Bawaan" required error={errors.default_minimum_stock?.message}>
                 <input
                   type="number"
                   min={0}
                   {...register('default_minimum_stock')}
-                  className="w-full h-9 px-3 text-xs border border-slate-300 rounded-lg"
+                  className="w-full h-9 px-3 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
                 />
               </FormField>
 
-              <FormField label="Zona Waktu Tampilan" required error={errors.timezone?.message}>
+              <FormField label="Zona Waktu" required error={errors.timezone?.message}>
                 <select
                   {...register('timezone')}
-                  className="w-full h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg"
+                  className="w-full h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
                 >
-                  <option value="Asia/Jakarta">Asia/Jakarta (WIB)</option>
-                  <option value="Asia/Makassar">Asia/Makassar (WITA)</option>
-                  <option value="Asia/Jayapura">Asia/Jayapura (WIT)</option>
+                  <option value="Asia/Jakarta">Waktu Indonesia Barat (WIB)</option>
+                  <option value="Asia/Makassar">Waktu Indonesia Tengah (WITA)</option>
+                  <option value="Asia/Jayapura">Waktu Indonesia Timur (WIT)</option>
                   <option value="UTC">UTC</option>
                 </select>
               </FormField>
@@ -127,23 +127,12 @@ export const SettingsPage: React.FC = () => {
                 className="h-9 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" />
-                <span>{isSubmitting ? 'Menyimpan...' : 'Simpan Pengaturan'}</span>
+                <span>{isSubmitting ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
               </button>
             </div>
           </form>
         )}
       </div>
-
-      <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2.5 text-slate-600">
-          <Server className="w-4 h-4 text-indigo-600" />
-          <span>Versi Aplikasi: <strong>{settingsQuery.data?.app_version || 'v1.0.0'}</strong></span>
-        </div>
-        <span className="font-mono text-slate-500">
-          Served By: {lastServedByServer || 'Local / Direct API'}
-        </span>
-      </div>
     </div>
   );
 };
-

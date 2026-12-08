@@ -261,7 +261,7 @@ export const TransactionDetailPage: React.FC<TransactionDetailPageProps> = ({ ex
         description={
           <>
             Anda akan membatalkan transaksi <strong>{trx.transaction_number}</strong>. Saldo stok
-            akan disesuaikan kembali secara atomik dan tindakan ini dicatat pada Audit Log.
+            barang terkait akan dikembalikan secara otomatis dan tercatat dalam riwayat aktivitas.
           </>
         }
       >

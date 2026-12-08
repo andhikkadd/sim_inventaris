@@ -30,12 +30,12 @@ interface StatusBadgeProps {
 const configMap: Record<string, { classes: string; label: string; icon?: React.ReactNode }> = {
   IN: {
     classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    label: 'Masuk (IN)',
+    label: 'Barang Masuk',
     icon: <ArrowDownToLine className="w-3 h-3" />,
   },
   OUT: {
     classes: 'bg-red-50 text-red-700 border-red-200',
-    label: 'Keluar (OUT)',
+    label: 'Barang Keluar',
     icon: <ArrowUpFromLine className="w-3 h-3" />,
   },
   ADJUSTMENT: {
@@ -45,17 +45,17 @@ const configMap: Record<string, { classes: string; label: string; icon?: React.R
   },
   POSTED: {
     classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    label: 'POSTED',
+    label: 'Selesai',
     icon: <CheckCircle2 className="w-3 h-3" />,
   },
   REVERSED: {
     classes: 'bg-slate-100 text-slate-600 border-slate-300 line-through',
-    label: 'REVERSED',
+    label: 'Dibatalkan',
     icon: <RotateCcw className="w-3 h-3" />,
   },
   DRAFT: {
     classes: 'bg-slate-100 text-slate-600 border-slate-200',
-    label: 'DRAFT',
+    label: 'Draft',
   },
   ACTIVE: {
     classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -99,4 +99,3 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label }) => {
     </span>
   );
 };
-

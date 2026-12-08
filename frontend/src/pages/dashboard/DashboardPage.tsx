@@ -162,21 +162,21 @@ export const DashboardPage: React.FC = () => {
             value={formatNumber(summary.low_stock_count)}
             icon={AlertTriangle}
             color={summary.low_stock_count > 0 ? 'amber' : 'emerald'}
-            subtitle="Stok <= batas minimum"
+            subtitle="Perlu pengadaan ulang"
           />
           <StatCard
             title="Barang Masuk (Periode)"
             value={`${formatNumber(summary.in_items_quantity)} unit`}
             icon={ArrowDownToLine}
             color="emerald"
-            subtitle={`${formatNumber(summary.in_transactions_count)} transaksi POSTED`}
+            subtitle={`${formatNumber(summary.in_transactions_count)} transaksi tercatat`}
           />
           <StatCard
             title="Barang Keluar (Periode)"
             value={`${formatNumber(summary.out_items_quantity)} unit`}
             icon={ArrowUpFromLine}
             color="red"
-            subtitle={`${formatNumber(summary.out_transactions_count)} transaksi POSTED`}
+            subtitle={`${formatNumber(summary.out_transactions_count)} transaksi tercatat`}
           />
         </div>
       ) : null}

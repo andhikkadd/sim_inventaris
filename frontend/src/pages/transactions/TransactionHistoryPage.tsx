@@ -187,8 +187,8 @@ export const TransactionHistoryPage: React.FC = () => {
           className="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg"
         >
           <option value="">Semua Status</option>
-          <option value="POSTED">POSTED</option>
-          <option value="REVERSED">REVERSED</option>
+          <option value="POSTED">Selesai</option>
+          <option value="REVERSED">Dibatalkan</option>
         </select>
 
         <input

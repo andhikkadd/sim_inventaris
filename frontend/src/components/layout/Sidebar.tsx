@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, mobileOpen, onClose
           {!collapsed && (
             <div className="min-w-0">
               <div className="font-semibold text-white text-sm truncate">SIM Inventaris</div>
-              <div className="text-[11px] text-slate-400 truncate">v1.0 • Multi-VM</div>
+              <div className="text-[11px] text-slate-400 truncate">Manajemen Gudang</div>
             </div>
           )}
         </div>

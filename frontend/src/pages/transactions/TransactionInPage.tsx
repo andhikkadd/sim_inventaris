@@ -119,7 +119,7 @@ export const TransactionInPage: React.FC = () => {
     <div className="max-w-4xl space-y-6">
       <PageHeader
         title="Catat Barang Masuk"
-        description="Penerimaan barang dari pemasok atau sumber lain yang menambah saldo stok secara atomik."
+        description="Catat penerimaan barang masuk untuk memperbarui ketersediaan stok gudang."
         backTo="/transactions"
         backLabel="Riwayat Transaksi"
       />

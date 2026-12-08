@@ -11,8 +11,8 @@ describe('StatusBadge component', () => {
         <StatusBadge status="OUT" />
       </div>
     );
-    expect(screen.getByText('Masuk (IN)')).toBeInTheDocument();
-    expect(screen.getByText('Keluar (OUT)')).toBeInTheDocument();
+    expect(screen.getByText('Barang Masuk')).toBeInTheDocument();
+    expect(screen.getByText('Barang Keluar')).toBeInTheDocument();
   });
 });
 

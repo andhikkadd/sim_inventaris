@@ -79,7 +79,7 @@ export const LoginPage: React.FC = () => {
                 type="email"
                 {...register('email')}
                 disabled={isSubmitting}
-                placeholder="nama@inventory.local"
+                placeholder="nama@perusahaan.com"
                 className="w-full h-10 px-3 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 disabled:bg-slate-50"
               />
             </FormField>

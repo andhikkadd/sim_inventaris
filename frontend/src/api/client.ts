@@ -8,8 +8,6 @@ export const apiClient = axios.create({
   },
 });
 
-export let lastServedByServer: string | null = null;
-
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('auth_token');
   if (token) {
@@ -19,13 +17,7 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => {
-    const servedBy = response.headers['x-served-by'];
-    if (servedBy) {
-      lastServedByServer = servedBy;
-    }
-    return response;
-  },
+  (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
       localStorage.removeItem('auth_token');
@@ -37,4 +29,3 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-

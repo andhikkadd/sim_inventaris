@@ -117,7 +117,7 @@ export const TransactionOutPage: React.FC = () => {
     <div className="max-w-4xl space-y-6">
       <PageHeader
         title="Catat Barang Keluar"
-        description="Pengeluaran barang dengan validasi ketat ketersediaan stok (anti stok negatif)."
+        description="Catat pengeluaran barang dari gudang berdasarkan ketersediaan stok."
         backTo="/transactions"
         backLabel="Riwayat Transaksi"
       />
