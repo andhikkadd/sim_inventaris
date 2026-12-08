@@ -21,7 +21,6 @@ export const LoginPage: React.FC = () => {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -46,11 +45,6 @@ export const LoginPage: React.FC = () => {
     } catch (err) {
       setServerError(extractErrorMessage(err, 'Email atau kata sandi tidak valid.'));
     }
-  };
-
-  const quickFill = (email: string) => {
-    setValue('email', email, { shouldValidate: true });
-    setValue('password', 'password123', { shouldValidate: true });
   };
 
   return (
@@ -119,30 +113,6 @@ export const LoginPage: React.FC = () => {
               {!isSubmitting && <ArrowRight className="w-4 h-4" />}
             </button>
           </form>
-
-          <div className="pt-4 border-t border-slate-100">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2.5 text-center">
-              Akun Demo (Password: password123)
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                { label: 'Administrator', email: 'admin@inventory.local' },
-                { label: 'Petugas Gudang', email: 'gudang@inventory.local' },
-                { label: 'Manager', email: 'manager@inventory.local' },
-                { label: 'Viewer', email: 'viewer@inventory.local' },
-              ].map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => quickFill(acc.email)}
-                  className="p-2 text-left rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-indigo-300 transition-colors"
-                >
-                  <div className="font-semibold text-slate-800">{acc.label}</div>
-                  <div className="text-[10px] text-slate-500 font-mono truncate">{acc.email}</div>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>
